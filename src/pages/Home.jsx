@@ -1,53 +1,52 @@
 // src/pages/Home.jsx
 import React from "react";
 import { Link } from "react-router-dom";
-import { useAuth } from "../hooks/useAuth";
 
 const Home = () => {
-  const { user } = useAuth();
-
   return (
-    <div className="pt-20 bg-gray-50 min-h-screen">
+    <div className="bg-gray-50 min-h-screen flex flex-col">
       {/* Hero Section */}
-      <section className="container mx-auto text-center py-16 px-6">
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-          Welcome to <span className="text-blue-600">FacultyApp</span>
-        </h1>
-        <p className="text-gray-600 max-w-2xl mx-auto mb-8">
-          A smart way to manage{" "}
-          <span className="font-semibold">users, sessions, and reports</span>.
-          FacultyApp helps you onboard, track, and report everything in one
-          place.
-        </p>
+      <section className="relative bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 text-white">
+        <div className="container mx-auto text-center py-24 px-6">
+          <h1 className="text-5xl md:text-6xl font-extrabold mb-6 drop-shadow-lg">
+            Welcome to <span className="text-emerald-300">FacultyApp</span>
+          </h1>
+          <p className="text-lg md:text-xl text-gray-100 max-w-2xl mx-auto mb-10">
+            A smart platform to manage{" "}
+            <span className="font-semibold">users, sessions, and reports</span>.
+            FacultyApp helps you onboard, track, and analyze everything in one
+            place.
+          </p>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-wrap justify-center gap-4">
-          <Link
-            to="/users"
-            className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition shadow-md"
-          >
-            Manage Users
-          </Link>
-          <Link
-            to="/sessions"
-            className="bg-indigo-500 text-white px-6 py-3 rounded-lg hover:bg-indigo-600 transition shadow-md"
-          >
-            View Sessions
-          </Link>
-          <Link
-            to="/reports"
-            className="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition shadow-md"
-          >
-            Check Reports
-          </Link>
+          {/* CTA Buttons */}
+          <div className="flex flex-wrap justify-center gap-6">
+            <Link
+              to="/users"
+              className="bg-white text-indigo-700 px-8 py-3 rounded-xl font-semibold shadow-lg hover:bg-gray-100 transition transform hover:-translate-y-1"
+            >
+              Manage Users
+            </Link>
+            <Link
+              to="/sessions"
+              className="bg-emerald-400 text-white px-8 py-3 rounded-xl font-semibold shadow-lg hover:bg-emerald-500 transition transform hover:-translate-y-1"
+            >
+              View Sessions
+            </Link>
+            <Link
+              to="/reports"
+              className="bg-sky-400 text-white px-8 py-3 rounded-xl font-semibold shadow-lg hover:bg-sky-500 transition transform hover:-translate-y-1"
+            >
+              Check Reports
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Feature Cards */}
-      <section className="container mx-auto py-12 px-6 grid gap-8 md:grid-cols-3">
-        <div className="bg-white shadow-lg rounded-2xl p-6 text-center hover:shadow-xl transition">
-          <div className="text-blue-600 text-5xl mb-4">👥</div>
-          <h3 className="text-xl font-semibold text-gray-800 mb-2">
+      {/* Features */}
+      <section className="container mx-auto py-20 px-6 grid gap-12 md:grid-cols-3">
+        <div className="bg-white shadow-lg rounded-2xl p-8 text-center hover:shadow-2xl transition transform hover:-translate-y-2">
+          <div className="text-indigo-600 text-6xl mb-4">👥</div>
+          <h3 className="text-2xl font-bold text-gray-800 mb-3">
             User Management
           </h3>
           <p className="text-gray-600">
@@ -56,9 +55,9 @@ const Home = () => {
           </p>
         </div>
 
-        <div className="bg-white shadow-lg rounded-2xl p-6 text-center hover:shadow-xl transition">
-          <div className="text-indigo-500 text-5xl mb-4">📅</div>
-          <h3 className="text-xl font-semibold text-gray-800 mb-2">
+        <div className="bg-white shadow-lg rounded-2xl p-8 text-center hover:shadow-2xl transition transform hover:-translate-y-2">
+          <div className="text-emerald-500 text-6xl mb-4">📅</div>
+          <h3 className="text-2xl font-bold text-gray-800 mb-3">
             Session Tracking
           </h3>
           <p className="text-gray-600">
@@ -67,24 +66,27 @@ const Home = () => {
           </p>
         </div>
 
-        <div className="bg-white shadow-lg rounded-2xl p-6 text-center hover:shadow-xl transition">
-          <div className="text-green-500 text-5xl mb-4">📊</div>
-          <h3 className="text-xl font-semibold text-gray-800 mb-2">
+        <div className="bg-white shadow-lg rounded-2xl p-8 text-center hover:shadow-2xl transition transform hover:-translate-y-2">
+          <div className="text-sky-500 text-6xl mb-4">📊</div>
+          <h3 className="text-2xl font-bold text-gray-800 mb-3">
             Reports & Insights
           </h3>
           <p className="text-gray-600">
-            Generate structured reports to analyze performance and
+            Generate structured reports to analyze performance and assist in
             decision-making.
           </p>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-white border-t mt-12 py-6 text-center text-gray-600">
-        <p>
-          © {new Date().getFullYear()} FacultyApp. Built with ❤️ for smarter
-          faculty management.
-        </p>
+      <footer className="mt-auto bg-gray-900 text-gray-400 py-8">
+        <div className="container mx-auto text-center text-sm">
+          <p>
+            © {new Date().getFullYear()}{" "}
+            <span className="text-indigo-400 font-semibold">FacultyApp</span>.
+            Built with ❤️ for smarter faculty management.
+          </p>
+        </div>
       </footer>
     </div>
   );
